@@ -1,46 +1,49 @@
-![ccnap_resize](https://github.com/user-attachments/assets/0cb6200c-c304-42fa-ad0f-fa68fa0c4fac)
+# Google Forms Autoanswer
 
-# NetAcad Assistant
+A browser extension for Google Forms quizzes. Select a question and its answer options, press **Alt+Z**, and it sends the selected text to Google Gemini. The suggested answer then shows up for a few seconds as a small, faded note in the corner of the page.
 
-NetAcad Assistant is a browser extension for Cisco NetAcad. Press a hotkey and it sends the question currently on screen to Google Gemini AI, then briefly shows the suggested answer as a small, faded note in the corner of the page.
-
-> Fork of [vbatecan/netacad-autoanswer](https://github.com/vbatecan/netacad-autoanswer).
+It also still works on Cisco NetAcad. Fork of [vbatecan/netacad-autoanswer](https://github.com/vbatecan/netacad-autoanswer).
 
 ## What Does It Do?
-- **On demand only:** nothing happens until you press the hotkey (or the popup button). No auto-processing on page load or question switch.
-- **One request per question:** sends only the question you're looking at (the most visible one on the page).
-- **Discreet answer:** shows the answer as tiny, faint gray text in the bottom-right corner for ~7 seconds, then fades out. A new answer replaces the previous one; it doesn't block clicks or change the page layout.
-- **Supports** single-answer, multi-answer (checkbox) and matching questions. Multiple answers are shown one per line.
+- **Select → Alt+Z:** sends exactly the text you selected (question + options) to Gemini. Nothing happens until you press the hotkey.
+- **Discreet answer:** the answer appears as tiny, faint gray text in the bottom-right corner for about 7 seconds, then fades out. A new answer replaces the old one. The note doesn't block clicks or change the page layout.
+- **Multiple answers** (checkbox questions) are listed one per line.
+- **NetAcad:** if nothing is selected, the extension reads the NetAcad question currently on screen by itself.
 
-## How to Install and Use
+## How to Install
 1. **Clone or download** this repository.
 2. **Get a Google Gemini API key** at [Google AI Studio](https://aistudio.google.com/app/apikey).
 3. **Load the extension in Chrome:**
    - Go to `chrome://extensions/`.
    - Enable "Developer mode" (top right).
    - Click "Load unpacked" and select the project folder.
-4. **Configure:** click the extension icon, enter your API key, pick a model and click **Save**. The popup is compact and follows your system light/dark theme.
-5. **Use on NetAcad:** open a quiz and press **Alt+Z** (or click **Run** in the popup). The answer appears in the bottom-right corner.
+4. **Configure:** click the extension icon, enter your API key, pick a model and click **Save**.
 
-Status marks in the corner: `!` = API error (details in the page console), `?` = the question couldn't be read.
+## How to Use
+1. Open a Google Form (`docs.google.com/forms/...`).
+2. Select the question text together with its answer options.
+3. Press **Alt+Z** (or click **Run** in the popup).
+4. Look at the bottom-right corner.
 
-**Show answers** in the popup turns the extension off without uninstalling it.
+If you see `!` in the corner, the API call failed (details are in the page console). On NetAcad, `?` means the question couldn't be read.
+
+Turning off **Show answers** in the popup stops the extension without uninstalling it.
 
 ### Hotkey not working?
-Chrome applies the default hotkey only on first install, and silently skips it if the combination is already taken. Set it manually at `chrome://extensions/shortcuts` → **NetAcad Scraper → Process Questions on this Page**, then reload the quiz tab.
+Chrome applies the default hotkey only on first install, and silently skips it if another extension already uses that combination. Set it manually at `chrome://extensions/shortcuts` → **NetAcad Scraper → Process Questions on this Page**, then reload the tab.
 
 ## Customization
-In `ui.js`: `TOAST_MS` sets how long the answer stays on screen; the `showToast` styles control position, size, color and opacity.
+In `ui.js`, `TOAST_MS` sets how long the answer stays on screen, and the styles in `showToast` control its position, size, color and opacity.
 
 ## How It Works
-- **background.js** listens for the hotkey and forwards it to the content scripts in the tab.
-- **scraper.js** walks NetAcad's shadow DOM, picks the question with the largest visible area, extracts its text and options.
-- **api.js** sends one Gemini request for that question.
-- **ui.js** holds the extractors and the corner toast.
+- **background.js** listens for the hotkey and forwards it to the tab.
+- **content.js** sends the selected text to Gemini if there is a selection; otherwise it falls back to the NetAcad scraper.
+- **api.js** builds the prompt and makes the Gemini request.
+- **scraper.js / ui.js** hold the NetAcad extractors and the corner toast.
 
 ## API Key & Privacy
 - Your Gemini API key is stored locally in your browser's extension storage and is sent only to the Google Gemini API.
-- You can change or remove it at any time in the popup.
+- Only the text you select is sent to Gemini.
 
 ## License
 MIT License. See [LICENSE](LICENSE) for details.

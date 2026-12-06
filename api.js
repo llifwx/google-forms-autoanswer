@@ -1,4 +1,4 @@
-const DEFAULT_GEMINI_MODEL = "gemini-3.1-flash-lite";
+const DEFAULT_GEMINI_MODEL = "gemini-3.5-flash-lite";
 
 function buildGeminiUrl(model) {
   return `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
@@ -26,9 +26,8 @@ Do not add any extra explanation or leading text like "The best answer is: ".
 
 Question:
 ${question}
-
-Possible Answers:
 `;
+  if (answers.length) prompt += "\nPossible Answers:\n";
   answers.forEach((ans, i) => {
     prompt += `${i + 1}. ${ans}\n`;
   });
