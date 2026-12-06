@@ -1,6 +1,6 @@
-# Collaboration Guide for NetAcad Scraper
+# Collaboration Guide for Google Forms Autoanswer
 
-Welcome! This document is for developers who want to contribute to the NetAcad Scraper browser extension.
+Welcome! This document is for developers who want to contribute to the Google Forms Autoanswer browser extension.
 
 ## Project Structure
 - `api.js` — Handles all communication with the Gemini AI API (single and batch answer requests).
@@ -56,4 +56,4 @@ Welcome! This document is for developers who want to contribute to the NetAcad S
 - Use GitHub Issues and PRs for all technical discussion
 - For urgent or sensitive matters, contact the maintainer listed in the repo
 
-Thank you for contributing to NetAcad Scraper! 
+Thank you for contributing to Google Forms Autoanswer! 

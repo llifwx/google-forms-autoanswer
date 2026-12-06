@@ -30,7 +30,7 @@ If you see `!` in the corner, the API call failed (details are in the page conso
 Turning off **Show answers** in the popup stops the extension without uninstalling it.
 
 ### Hotkey not working?
-Chrome applies the default hotkey only on first install, and silently skips it if another extension already uses that combination. Set it manually at `chrome://extensions/shortcuts` → **NetAcad Scraper → Process Questions on this Page**, then reload the tab.
+Chrome applies the default hotkey only on first install, and silently skips it if another extension already uses that combination. Set it manually at `chrome://extensions/shortcuts` → **Google Forms Autoanswer → Process Questions on this Page**, then reload the tab.
 
 ## Customization
 In `ui.js`, `TOAST_MS` sets how long the answer stays on screen, and the styles in `showToast` control its position, size, color and opacity.

@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "NetAcad Scraper",
+  "name": "Google Forms Autoanswer",
   "version": "1.0",
-  "description": "Scrapes questions and answers from NetAcad and uses AI to suggest answers.",
+  "description": "Select a Google Forms question and press Alt+Z to get an AI-suggested answer.",
   "permissions": [
     "activeTab",
     "scripting",
